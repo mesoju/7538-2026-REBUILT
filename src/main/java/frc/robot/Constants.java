@@ -49,7 +49,25 @@ public final class Constants {
 
     }
 
+  public final class IntakeConstants {
+    public static final double kG = 0.1; // Output needed to overcome gravity
+    public static final double kS = 0.25; // Add 0.25 V output to overcome static friction
+    public static final double kV = 0.12; // A velocity target of 1 rps results in 0.12 V output
+    public static final double kA = 0.01; // An acceleration of 1 rps/s require 0.01 v output
+    public static final double kP = 2.4; // An error of 1 rotation results in 2.4 V output
+    public static final double kI = 0.01; // no output for integrated error
+    public static final double kD = 0.1; // A velocity of 1 rps results in 0.1 V output
 
+    public static final double CRUISEVELOCITY = 20;
+    public static final double ACCELERATION = 40;
+    public static final double JERK = 0;
+
+    public static final double DEPLOYED = 4;
+    public static final double RETRACTED = 0;
+
+    public static final double SensorToMechanismRatio = 1;
+    public static final double RotorToSensorRatio = 45.5;
+  }
   
   public final class ShooterConstants {
     public static final double kFlywheelKs = 100.0; // V
@@ -60,9 +78,20 @@ public final class Constants {
   }
 
   public final class TurretConstants {
-    public static final double kTurretkP = 1;
-    public static final double kTurretkI = 1;
-    public static final double kTurretkD = 1;
+    public static final double kG = 0.1; // Output needed to overcome gravity
+    public static final double kS = 0.25; // Add 0.25 V output to overcome static friction
+    public static final double kV = 0.12; // A velocity target of 1 rps results in 0.12 V output
+    public static final double kA = 0.01; // An acceleration of 1 rps/s require 0.01 v output
+    public static final double kP = 2.4; // An error of 1 rotation results in 2.4 V output
+    public static final double kI = 0.01; // no output for integrated error
+    public static final double kD = 0.1; // A velocity of 1 rps results in 0.1 V output
+
+    public static final double CRUISEVELOCITY = 20;
+    public static final double ACCELERATION = 40;
+    public static final double JERK = 0;
+
+    public static final double SensorToMechanismRatio = 1;
+    public static final double RotorToSensorRatio = 45.5;
 
     public static final double[] turretOffsets = {-4.75, 24, -5.25};
   }
@@ -72,10 +101,18 @@ public final class Constants {
     public static final double[] BlueAllyHub = {4.6228, 4.0259}; // X represents longest side! Y is the width relative to the driver.
     public static final double[] RedAllyHub = {4.6228, 4.0259};
 
+    public static final double[] BlueAllyCornerLeft = {15.5354, 1};
+    public static final double[] BlueAllyCornerRight = {1, 1};
+
+    public static final double[] RedAllyCornerLeft = {15.5354, 1};
+    public static final double[] RedAllyCornerRight = {1, 1};
   }
 
   public final class FieldDimensions {
     public static final double FieldX = 16.5354;
     public static final double FieldY = 8.0518;
+
+  
   }
+
 }

@@ -71,7 +71,7 @@ public class pose2Dutility {
     public double getAngleToPositionTurret(double[] position) {
         double angle = -1;
 
-        double robotAngle = currentPose2d.getRotation().getDegrees();
+        double robotAngle = turretPose2d.getRotation().getDegrees();
         double[] hubOffsetRelativeToRobot = {turretPose2d.getX() - position[0], turretPose2d.getY() - position[1]};
 
         double atanAngle = Math.atan2(hubOffsetRelativeToRobot[0], hubOffsetRelativeToRobot[1]);
@@ -79,5 +79,35 @@ public class pose2Dutility {
         angle = Math.toDegrees(atanAngle) - robotAngle;
 
         return angle;
+    }
+
+    public Double getBestFieldGoalAngle() {
+        //double[] coordinates = new double[2];
+        Double angle = null;
+
+        if (color == Alliance.Blue) { // Our Alliance is Blue
+            if (turretPose2d.getX() > Constants.FieldQuadrants.BlueAllyHub[0]) { // Past the hub, intent: shoot into alliance corners
+                if (turretPose2d.getY() > Constants.FieldQuadrants.BlueAllyHub[1]) { // Left of hub, in the middle of the field
+                    angle = getAngleToPositionTurret(Constants.FieldQuadrants.BlueAllyCornerLeft);
+                } else { // Right of hub, in the middle of the field
+                    angle = getAngleToPositionTurret(Constants.FieldQuadrants.BlueAllyCornerRight);
+                }
+            } else if (turretPose2d.getX() < Constants.FieldQuadrants.BlueAllyHub[0]) { // On Alliance's side, intent: aim at hub
+                angle = getAngleToPositionTurret(Constants.FieldQuadrants.BlueAllyHub);
+            }
+        } else { // Our Alliance is Red
+            if (turretPose2d.getX() < dimension.offsetLocationFromAlliance(color, Constants.FieldQuadrants.RedAllyHub)[0]) { // Past the hub, intent: shoot into alliance corners
+                if (turretPose2d.getY() < dimension.offsetLocationFromAlliance(color, Constants.FieldQuadrants.RedAllyHub)[1]) { // Left of the hub, in the middle of the field (relative to driver)
+                    angle = getAngleToPositionTurret(Constants.FieldQuadrants.RedAllyCornerLeft);
+                } else { // Right of the hub, in the middle of the field (relative to driver)
+                    angle = getAngleToPositionTurret(Constants.FieldQuadrants.RedAllyCornerRight);
+                }
+            } else { // On Alliance's side, intent: aim at hub
+                angle = getAngleToPositionTurret(dimension.offsetLocationFromAlliance(color, Constants.FieldQuadrants.RedAllyHub));
+            }
+        }
+
+        return angle;
+        //return coordinates;
     }
 }

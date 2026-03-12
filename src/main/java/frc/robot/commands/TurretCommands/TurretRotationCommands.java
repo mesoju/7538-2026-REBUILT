@@ -7,8 +7,10 @@ package frc.robot.commands.TurretCommands;
 import java.util.function.DoubleSupplier;
 import java.util.function.BooleanSupplier;
 
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.TurretSubsystems.TurretRotationSubsystem;
+import frc.robot.utility.pose2Dutility;
 
 /** An example command that uses an example subsystem. */
 public class TurretRotationCommands extends Command {
@@ -17,21 +19,25 @@ public class TurretRotationCommands extends Command {
   private final TurretRotationSubsystem m_subsystem;
   private BooleanSupplier zeroButton;
   private DoubleSupplier rightAzimuth;
+  private boolean intervene; 
+  private pose2Dutility poseUtility;
 
   /**
    * Creates a new ExampleCommand.
    *
    * @param subsystem The subsystem used by this command.
    */
-  public TurretRotationCommands(TurretRotationSubsystem subsystem, DoubleSupplier RightAzimuth, BooleanSupplier zeroButton) {
+  public TurretRotationCommands(TurretRotationSubsystem subsystem, pose2Dutility poseUtility, DoubleSupplier RightAzimuth, BooleanSupplier zeroButton) {
     this.zeroButton = zeroButton;
     this.rightAzimuth = RightAzimuth;
+
+    this.poseUtility = poseUtility;
 
     m_subsystem = subsystem;
     // Use addRequirements() here to declare subsystem dependencies.
     addRequirements(subsystem);
+    intervene = false;
   }
-  
 
 
   @Override
@@ -40,7 +46,7 @@ public class TurretRotationCommands extends Command {
     double rightAzimuthDouble = rightAzimuth.getAsDouble();
 
     if (zeroButton.getAsBoolean()) {
-      m_subsystem.zeroEncoder();
+      //m_subsystem.zeroEncoder();
     }
 
     if (rightAzimuthDouble == 90) {
@@ -51,6 +57,12 @@ public class TurretRotationCommands extends Command {
       m_subsystem.setRotationMotorSpeed(0);
     }
 
+    if (!intervene) {
+      Double angle = poseUtility.getBestFieldGoalAngle();
+
+      m_subsystem.setTurretAngle(angle);
+    }
+
   }
 
 
@@ -59,7 +71,9 @@ public class TurretRotationCommands extends Command {
 
   // Called when the command is initially scheduled.
   @Override
-  public void initialize() {}
+  public void initialize() {
+    m_subsystem.zeroEncoderFromInit();
+  }
 
   // Called once the command ends or is interrupted.
   @Override

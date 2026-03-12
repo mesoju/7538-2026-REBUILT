@@ -154,11 +154,18 @@ public class RobotContainer {
         //     configureBindings();
         // }
 
-        turretRotationSubsystem.setDefaultCommand(new TurretRotationCommands(turretRotationSubsystem,
+        turretRotationSubsystem.setDefaultCommand(new TurretRotationCommands(turretRotationSubsystem, 
+        poseUtility,
         driverController::getPOV,
         driverController::getBButton));
 
             configureBindings();
+
+            
+        turretShooterSubsystemV2.setDefaultCommand(new TurretShooterCommandsV2(turretShooterSubsystemV2, 
+        driverController::getLeftTriggerAxis,
+        driverController::getRightTriggerAxis
+        ));
     }
 
     private void configureBindings() {
